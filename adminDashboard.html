@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script defer src="./js/adminDashboard.js"></script>
+  <script defer src="./js/script.js"></script>
+  <link rel="icon" href="data:,">
+</head>
+
+<body class="bg-gray-100 font-sans">
+  <!-- Top Navigation -->
+  <header class="bg-white shadow-md py-4 px-6 flex justify-between items-center">
+    <div>
+      <h1 class="text-xl font-bold text-blue-500">Hr and Payroll</h1>
+    </div>
+    <nav class="space-x-5 text-sm font-medium text-gray-600">
+      <a href="adminDashboard.html"
+        class="top-link text-gray-600 hover:text-blue-600 hover:border-blue-600 border-b-2 border-transparent pb-1">Dashboard</a>
+      <a href="employeeRecord.html"
+        class="top-link text-gray-600 hover:text-blue-600 hover:border-blue-600 border-b-2 border-transparent pb-1">Employee
+        Record</a>
+        <a href="interviewProcess.html"
+        class="top-link text-gray-600 hover:text-blue-600 hover:border-blue-600 border-b-2 border-transparent pb-1">Interview Process
+        </a>
+      <a href="#"
+        class="top-link text-gray-600 hover:text-blue-600 hover:border-blue-600 border-b-2 border-transparent pb-1">Attendance
+        Management</a>
+      <a href="#"
+        class="top-link text-gray-600 hover:text-blue-600 hover:border-blue-600 border-b-2 border-transparent pb-1">Payroll</a>
+      <a href="#"
+        class="top-link text-gray-600 hover:text-blue-600 hover:border-blue-600 border-b-2 border-transparent pb-1">Benefits
+        & Compensation</a>
+      <a href="#"
+        class="top-link text-gray-600 hover:text-blue-600 hover:border-blue-600 border-b-2 border-transparent pb-1">Performance
+        & Training</a>
+
+
+      <span class="ml-6">Welcome, <strong>Admin</strong></span>
+      <div class="inline-block w-8 h-8 bg-blue-400 rounded-full text-center text-white font-bold leading-8">
+        <button id="profileDropdownBtn"
+          class="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold cursor-pointer select-none"
+          aria-haspopup="true" aria-expanded="false">
+          A
+        </button>
+      </div>
+
+      <!-- Dropdown menu -->
+      <div id="profileDropdownMenu" class="absolute right-0 mt-2 w-36 bg-white border rounded shadow-lg hidden z-50"
+        role="menu" aria-orientation="vertical" aria-labelledby="profileDropdownBtn">
+        <a href="adminProfile.html" class="block px-4 py-2 text-gray-700 hover:bg-blue-100" role="menuitem">View
+          Details</a>
+        <a href="index.html" class="block px-4 py-2 text-gray-700 hover:bg-blue-100" role="menuitem">Logout</a>
+      </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Dashboard Header -->
+  <header class="px-6 py-4">
+    <h1 class="text-2xl font-bold text-gray-800">Dashboard Overview</h1>
+  </header>
+
+  <!-- Dashboard Content -->
+  <!-- Top Section: Cards (Left) + Charts (Right) -->
+  <section class="px-6 mt-6 grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+    <!-- Left Side: Vertical Cards -->
+    <div class="flex flex-col gap-4">
+      <div class="bg-white shadow-md rounded-xl p-4">
+        <h2 class="text-sm font-semibold text-gray-700">Total Employees</h2>
+        <p class="text-xl font-bold text-blue-600 mt-1">120</p>
+      </div>
+      <div class="bg-white shadow-md rounded-xl p-4">
+        <h2 class="text-sm font-semibold text-gray-700">Attendance Today</h2>
+        <p class="text-xl font-bold text-green-600 mt-1">112</p>
+      </div>
+      <div class="bg-white shadow-md rounded-xl p-4">
+        <h2 class="text-sm font-semibold text-gray-700">Payroll Processed</h2>
+        <p class="text-xl font-bold text-purple-600 mt-1">₹ 4.5L</p>
+      </div>
+      <div class="bg-white shadow-md rounded-xl p-4">
+        <h2 class="text-sm font-semibold text-gray-700">Active Projects</h2>
+        <p class="text-xl font-bold text-orange-600 mt-1">8</p>
+      </div>
+    </div>
+
+    <!-- Right Side: Charts -->
+    <div class="lg:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-6">
+      <!-- Pie Chart -->
+      <div class="bg-white shadow-md rounded-xl p-4">
+        <h2 class="text-base font-bold text-gray-800 mb-2">Employees by Department</h2>
+        <div class="w-full h-48">
+          <canvas id="deptChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Bar Chart -->
+      <div class="bg-white shadow-md rounded-xl p-4">
+        <h2 class="text-base font-bold text-gray-800 mb-2">Monthly Payroll (₹)</h2>
+        <div class="w-full h-48">
+          <canvas id="payrollChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- Employee Table -->
+  <section class="px-6 mt-6">
+    <div class="bg-white shadow-md rounded-xl p-4">
+      <h2 class="text-base font-bold text-gray-800 mb-3">Recent Employee Records</h2>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-gray-100 text-gray-700">
+              <th class="p-3">#</th>
+              <th class="p-3">Name</th>
+              <th class="p-3">Department</th>
+              <th class="p-3">Status</th>
+              <th class="p-3">Joining Date</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="border-b hover:bg-gray-50">
+              <td class="p-3">1</td>
+              <td class="p-3">John Doe</td>
+              <td class="p-3">Finance</td>
+              <td class="p-3 text-green-600 font-semibold">Active</td>
+              <td class="p-3">12 Jan 2023</td>
+            </tr>
+            <tr class="border-b hover:bg-gray-50">
+              <td class="p-3">2</td>
+              <td class="p-3">Jane Smith</td>
+              <td class="p-3">HR</td>
+              <td class="p-3 text-green-600 font-semibold">Active</td>
+              <td class="p-3">20 Mar 2023</td>
+            </tr>
+            <tr class="hover:bg-gray-50">
+              <td class="p-3">3</td>
+              <td class="p-3">Amit Patel</td>
+              <td class="p-3">IT</td>
+              <td class="p-3 text-red-600 font-semibold">Inactive</td>
+              <td class="p-3">15 Feb 2022</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+</body>
+
+</html>

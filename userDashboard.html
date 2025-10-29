@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>User Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script defer src="./js/adminDashboard.js"></script>
+    <script defer src="./js/script.js"></script>
+    <link rel="icon" href="data:,">
+</head>
+
+<body class="bg-gray-100 font-sans">
+    <!-- Top Navigation -->
+    <header class="bg-white shadow-md py-4 px-6 flex justify-between items-center">
+        <div>
+            <h1 class="text-xl font-bold">Hr and Payroll</h1>
+        </div>
+        <nav class="space-x-5 text-sm font-medium text-gray-600">
+            <a href="#"
+                class="top-link text-gray-600 hover:text-blue-600 hover:border-blue-600 border-b-2 border-transparent pb-1">Dashboard</a>
+            <a href="#"
+                class="top-link text-gray-600 hover:text-blue-600 hover:border-blue-600 border-b-2 border-transparent pb-1">Employee
+                Registration</a>
+            <a href="#"
+                class="top-link text-gray-600 hover:text-blue-600 hover:border-blue-600 border-b-2 border-transparent pb-1">Attendance
+                Management</a>
+            <a href="#"
+                class="top-link text-gray-600 hover:text-blue-600 hover:border-blue-600 border-b-2 border-transparent pb-1">Payroll</a>
+            <a href="#"
+                class="top-link text-gray-600 hover:text-blue-600 hover:border-blue-600 border-b-2 border-transparent pb-1">Benefits
+                & Compensation</a>
+            <a href="#"
+                class="top-link text-gray-600 hover:text-blue-600 hover:border-blue-600 border-b-2 border-transparent pb-1">Personal
+                data & Profile</a>
+
+
+            <span class="ml-6">Welcome, <strong>User</strong></span>
+            <div class="inline-block w-8 h-8 bg-blue-400 rounded-full text-center text-white font-bold leading-8">
+                <button id="profileDropdownBtn"
+                    class="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold cursor-pointer select-none"
+                    aria-haspopup="true" aria-expanded="false">
+                    U
+                </button>
+            </div>
+
+            <!-- Dropdown menu -->
+            <div id="profileDropdownMenu"
+                class="absolute right-0 mt-2 w-36 bg-white border rounded shadow-lg hidden z-50" role="menu"
+                aria-orientation="vertical" aria-labelledby="profileDropdownBtn">
+                <a href="adminProfile.html" class="block px-4 py-2 text-gray-700 hover:bg-blue-100" role="menuitem">View
+                    Details</a>
+                <a href="index.html" class="block px-4 py-2 text-gray-700 hover:bg-blue-100" role="menuitem">Logout</a>
+            </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="flex min-h-screen">
+        <!-- Dashboard Content - comment -->
+    </main>
+</body>
+
+</html>
